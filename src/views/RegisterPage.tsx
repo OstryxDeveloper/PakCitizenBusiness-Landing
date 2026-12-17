@@ -34,48 +34,48 @@ export default function RegisterPage() {
   }
 
   return (
-    <div className="flex min-h-full flex-1 flex-col bg-background">
-      <header className="flex items-center justify-between gap-3 px-4 py-4 sm:px-10 sm:py-5">
-        <Link href="/" className="flex items-center gap-3">
-          <LogoMark />
-          <span className="flex flex-col leading-none">
-            <span className="font-display text-[15px] font-bold tracking-wide text-on-background uppercase">
+    <div className="flex min-h-full min-w-0 flex-1 flex-col bg-background">
+      <header className="flex items-center justify-between gap-3 px-4 py-4 sm:px-8 sm:py-5 md:px-10">
+        <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+          <LogoMark className="size-9 shrink-0 sm:size-10" />
+          <span className="flex min-w-0 flex-col leading-none">
+            <span className="font-display text-[14px] font-bold tracking-wide text-on-background uppercase sm:text-[15px]">
               Pak Citizen
             </span>
-            <span className="mt-0.5 text-[11px] font-semibold tracking-[0.08em] text-primary-dark uppercase">
+            <span className="mt-0.5 text-[10px] font-semibold tracking-[0.08em] text-primary-dark uppercase sm:text-[11px]">
               Business
             </span>
           </span>
         </Link>
 
-        <div className="flex items-center gap-3">
-          <span className="hidden text-body-md text-muted sm:inline">
+        <div className="flex shrink-0 items-center gap-2 sm:gap-3">
+          <span className="hidden text-body-md text-muted md:inline">
             Already registered?
           </span>
           <Link
             href="/login"
-            className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-surface-elevated px-4 text-label-md text-on-background transition-state hover:bg-tertiary"
+            className="inline-flex h-9 items-center justify-center rounded-md border border-border bg-surface-elevated px-3.5 text-label-md text-on-background transition-state hover:bg-tertiary sm:px-4"
           >
             Login
           </Link>
         </div>
       </header>
 
-      <main className="flex flex-1 items-center justify-center px-4 py-6 sm:px-10 sm:py-12">
-        <div className="w-full max-w-lg rounded-xl border border-border bg-surface-elevated p-5 shadow-float sm:p-8">
-          <span className="inline-flex items-center gap-2 rounded-full bg-tertiary px-3.5 py-1.5 text-label-md text-on-tertiary">
-            <span className="size-2 rounded-full bg-primary" aria-hidden />
-            15-Day Free Trial — No Card Needed
+      <main className="flex flex-1 items-start justify-center px-4 py-5 sm:items-center sm:px-8 sm:py-10 md:px-10 md:py-12">
+        <div className="w-full min-w-0 max-w-lg rounded-xl border border-border bg-surface-elevated p-4 shadow-float sm:p-6 md:p-8">
+          <span className="inline-flex max-w-full flex-wrap items-center gap-2 rounded-full bg-tertiary px-3 py-1.5 text-label-md text-on-tertiary sm:px-3.5">
+            <span className="size-2 shrink-0 rounded-full bg-primary" aria-hidden />
+            <span className="min-w-0">15-Day Free Trial — No Card Needed</span>
           </span>
 
-          <h1 className="mt-5 font-display text-[28px] leading-tight font-bold tracking-tight text-on-surface-elevated sm:text-[32px]">
+          <h1 className="mt-3.5 font-display text-[22px] leading-tight font-bold tracking-tight text-on-surface-elevated sm:mt-5 sm:text-[32px]">
             Create your business account
           </h1>
-          <p className="mt-2 text-body-lg text-muted">
+          <p className="mt-1.5 text-body-sm text-muted sm:mt-2 sm:text-body-lg">
             Set up your owner profile to unlock all modules in PKR.
           </p>
 
-          <form className="mt-7 space-y-4" onSubmit={handleSubmit}>
+          <form className="mt-5 space-y-3.5 sm:mt-7 sm:space-y-4" onSubmit={handleSubmit}>
             <div>
               <label
                 htmlFor="owner-name"
@@ -102,7 +102,7 @@ export default function RegisterPage() {
                 Business email
               </label>
               <div className="relative">
-                <span className="pointer-events-none absolute top-[calc(50%+3px)] left-3.5 -translate-y-1/2 text-muted">
+                <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted">
                   <Icon name="mail" size={20} opticalSize={20} />
                 </span>
                 <input
@@ -125,7 +125,7 @@ export default function RegisterPage() {
                 Phone number (Pakistan)
               </label>
               <div className="relative">
-                <span className="pointer-events-none absolute top-[calc(50%+3px)] left-3.5 -translate-y-1/2 text-muted">
+                <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted">
                   <Icon name="call" size={20} opticalSize={20} />
                 </span>
                 <input
@@ -156,8 +156,8 @@ export default function RegisterPage() {
               </div>
             </div>
 
-            <div className="grid gap-4 sm:grid-cols-2">
-              <div>
+            <div className="grid gap-4 md:grid-cols-2">
+              <div className="min-w-0">
                 <label
                   htmlFor="password"
                   className="mb-2 block text-label-md text-on-surface-elevated"
@@ -177,7 +177,7 @@ export default function RegisterPage() {
                   required
                 />
               </div>
-              <div>
+              <div className="min-w-0">
                 <label
                   htmlFor="confirm-password"
                   className="mb-2 block text-label-md text-on-surface-elevated"
@@ -205,7 +205,7 @@ export default function RegisterPage() {
               </p>
             ) : null}
 
-            <button type="submit" className="btn-primary mt-2 h-12 w-full gap-2">
+            <button type="submit" className="btn-primary mt-1.5 h-11 w-full gap-2 sm:mt-2 sm:h-12">
               Continue to verification
               <Icon name="arrow_forward" className="text-[18px]" />
             </button>
@@ -228,7 +228,7 @@ export default function RegisterPage() {
         </div>
       </main>
 
-      <footer className="px-6 py-5 text-center text-body-sm text-muted sm:px-10">
+      <footer className="px-4 py-4 text-center text-body-sm text-muted sm:px-8 md:px-10">
         © PAK CITIZEN BUSINESS · Built for Pakistan
       </footer>
     </div>

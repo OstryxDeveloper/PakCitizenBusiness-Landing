@@ -273,11 +273,11 @@ function StepShell({
   trialBadge?: boolean;
 }) {
   return (
-    <div className="flex min-h-full flex-1 bg-background">
-      <aside className="hidden w-[280px] shrink-0 flex-col border-r border-border bg-surface-elevated px-5 py-6 lg:flex">
-        <Link href="/" className="mb-8 flex items-center gap-3">
+    <div className="flex min-h-full min-w-0 flex-1 bg-background">
+      <aside className="hidden w-[260px] shrink-0 flex-col border-r border-border bg-surface-elevated px-5 py-6 xl:flex xl:w-[280px]">
+        <Link href="/" className="mb-8 flex min-w-0 items-center gap-3">
           <LogoMark />
-          <span className="flex flex-col leading-none">
+          <span className="flex min-w-0 flex-col leading-none">
             <span className="font-display text-[15px] font-bold tracking-wide text-on-background uppercase">
               Pak Citizen
             </span>
@@ -351,24 +351,24 @@ function StepShell({
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
-        <div className="border-b border-border px-4 py-3 sm:px-5 lg:hidden">
+        <div className="border-b border-border px-4 py-3 sm:px-6 xl:hidden">
           <div className="mb-2 flex items-center justify-between gap-3">
-            <Link href="/" className="flex items-center gap-2">
-              <LogoMark className="size-8" />
-              <span className="font-display text-[13px] font-bold tracking-wide text-on-background uppercase">
+            <Link href="/" className="flex min-w-0 items-center gap-2">
+              <LogoMark className="size-8 shrink-0" />
+              <span className="truncate font-display text-[13px] font-bold tracking-wide text-on-background uppercase">
                 Pak Citizen
               </span>
             </Link>
-            <p className="text-label-md text-muted">
+            <p className="shrink-0 text-label-md text-muted">
               {step + 1}/{STEPS.length}
             </p>
           </div>
           <p className="text-title-md text-on-background">{STEPS[step]}</p>
-          <div className="mt-3 flex gap-1.5">
+          <div className="mt-3 flex gap-1">
             {STEPS.map((label, index) => (
               <span
                 key={label}
-                className={`h-1 flex-1 rounded-full ${
+                className={`h-1 min-w-0 flex-1 rounded-full ${
                   index <= step ? "bg-primary" : "bg-border"
                 }`}
                 aria-hidden
@@ -376,7 +376,7 @@ function StepShell({
             ))}
           </div>
         </div>
-        <div className="flex-1 overflow-auto px-4 py-5 sm:px-8 sm:py-6 lg:px-10 lg:py-8">
+        <div className="min-w-0 flex-1 overflow-auto px-4 py-5 sm:px-6 sm:py-6 md:px-8 lg:px-10 lg:py-8">
           {children}
         </div>
         {footer}
@@ -399,14 +399,14 @@ function NavFooter({
   hideBack?: boolean;
 }) {
   return (
-    <div className="flex flex-col-reverse gap-3 border-t border-border bg-surface-elevated px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-8 lg:px-10">
+    <div className="flex flex-col-reverse gap-2.5 border-t border-border bg-surface-elevated px-4 py-3 sm:flex-row sm:items-center sm:justify-between sm:gap-3 sm:px-6 sm:py-4 md:px-8 lg:px-10">
       {hideBack ? (
         <span className="hidden sm:block" />
       ) : (
         <button
           type="button"
           onClick={onBack}
-          className="inline-flex h-11 w-full cursor-pointer items-center justify-center rounded-md border border-border bg-surface px-5 text-label-lg text-on-background transition-state hover:bg-tertiary sm:w-auto"
+          className="inline-flex h-10 w-full cursor-pointer items-center justify-center rounded-md border border-border bg-surface px-5 text-label-lg text-on-background transition-state hover:bg-tertiary sm:h-11 sm:w-auto"
         >
           Back
         </button>
@@ -415,7 +415,7 @@ function NavFooter({
         type="button"
         onClick={onContinue}
         disabled={disableContinue}
-        className="btn-primary h-11 w-full cursor-pointer gap-2 disabled:cursor-not-allowed disabled:opacity-50 sm:w-auto"
+        className="btn-primary h-10 w-full cursor-pointer gap-2 disabled:cursor-not-allowed disabled:opacity-50 sm:h-11 sm:w-auto"
       >
         {continueLabel}
         <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden>
@@ -473,53 +473,53 @@ export default function SetupPage() {
             ))}
           </div>
 
-          <div className="relative w-full rounded-xl border border-border bg-surface-elevated p-6 text-center shadow-float sm:p-10">
-            <span className="mx-auto flex size-16 items-center justify-center rounded-full bg-warning-container text-on-warning-container">
+          <div className="relative w-full min-w-0 rounded-xl border border-border bg-surface-elevated p-4 text-center shadow-float sm:p-8 md:p-10">
+            <span className="mx-auto flex size-14 items-center justify-center rounded-full bg-warning-container text-on-warning-container sm:size-16">
               <Icon name="hourglass_top" size={28} opticalSize={24} />
             </span>
 
-            <p className="mt-5 text-label-md tracking-wide text-muted uppercase">
+            <p className="mt-4 text-label-md tracking-wide text-muted uppercase sm:mt-5">
               Awaiting approval
             </p>
-            <h1 className="mt-2 font-display text-[28px] leading-tight font-bold tracking-tight text-on-surface-elevated sm:text-[36px]">
+            <h1 className="mt-2 font-display text-[24px] leading-tight font-bold tracking-tight text-on-surface-elevated sm:text-[32px] md:text-[36px]">
               Approval request sent
             </h1>
-            <p className="mx-auto mt-3 max-w-md text-body-lg text-muted">
+            <p className="mx-auto mt-2 max-w-md text-body-sm text-muted sm:mt-3 sm:text-body-lg">
               We&apos;re reviewing {data.businessName}. Your {industryLabel}{" "}
               workspace request has been sent — we&apos;ll notify you once
               it&apos;s approved.
             </p>
 
-            <div className="mt-7 grid gap-3 sm:grid-cols-3">
-              <div className="rounded-lg bg-surface p-4 text-left">
+            <div className="mt-6 grid grid-cols-1 gap-2.5 sm:mt-7 sm:grid-cols-3 sm:gap-3">
+              <div className="rounded-lg bg-surface p-3.5 text-left sm:p-4">
                 <p className="text-label-md text-muted">Industry</p>
-                <p className="mt-1 text-title-lg text-on-surface">
+                <p className="mt-1 text-title-md text-on-surface sm:text-title-lg">
                   {industryLabel} &amp; POS
                 </p>
               </div>
-              <div className="rounded-lg bg-warning-container p-4 text-left">
+              <div className="rounded-lg bg-warning-container p-3.5 text-left sm:p-4">
                 <p className="text-label-md text-on-warning-container">Status</p>
-                <p className="mt-1 text-title-lg text-on-warning-container">
+                <p className="mt-1 text-title-md text-on-warning-container sm:text-title-lg">
                   Pending approval
                 </p>
               </div>
-              <div className="rounded-lg bg-surface p-4 text-left">
+              <div className="rounded-lg bg-surface p-3.5 text-left sm:p-4">
                 <p className="text-label-md text-muted">Currency</p>
-                <p className="mt-1 text-title-lg text-on-surface">PKR (Rs)</p>
+                <p className="mt-1 text-title-md text-on-surface sm:text-title-lg">PKR (Rs)</p>
               </div>
             </div>
 
-            <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:justify-center">
+            <div className="mt-6 flex flex-col gap-2.5 sm:mt-8 sm:flex-row sm:justify-center sm:gap-3">
               <Link
                 href="/"
-                className="btn-primary inline-flex h-12 items-center justify-center gap-2 px-6"
+                className="btn-primary inline-flex h-11 items-center justify-center gap-2 px-5 sm:h-12 sm:px-6"
               >
                 Back to home
                 <Icon name="arrow_forward" size={16} opticalSize={20} />
               </Link>
               <Link
                 href="/login"
-                className="inline-flex h-12 items-center justify-center gap-2 rounded-md border border-border bg-surface px-6 text-label-lg text-on-background transition-state hover:bg-tertiary"
+                className="inline-flex h-11 items-center justify-center gap-2 rounded-md border border-border bg-surface px-5 text-label-lg text-on-background transition-state hover:bg-tertiary sm:h-12 sm:px-6"
               >
                 <Icon name="mail" size={18} opticalSize={20} />
                 Check your email
@@ -545,16 +545,16 @@ export default function SetupPage() {
       }
     >
       {step === 0 ? (
-        <div className="mx-auto max-w-2xl">
-          <h1 className="text-headline-lg text-on-background">
+        <div className="mx-auto w-full min-w-0 max-w-2xl">
+          <h1 className="font-display text-[24px] leading-tight font-bold tracking-tight text-on-background sm:text-headline-lg md:text-display-md">
             Tell us about your business
           </h1>
-          <p className="mt-2 text-body-lg text-muted">
+          <p className="mt-1.5 text-body-sm text-muted sm:mt-2 sm:text-body-lg">
             We&apos;ll use this to name your isolated workspace and PKR ledger.
           </p>
-          <div className="mt-8 space-y-4">
+          <div className="mt-6 space-y-3.5 sm:mt-8 sm:space-y-4">
             <div>
-              <label className="mb-2 block text-label-md" htmlFor="business-name">
+              <label className="mb-1.5 block text-label-md sm:mb-2" htmlFor="business-name">
                 Business name
               </label>
               <input
@@ -570,7 +570,7 @@ export default function SetupPage() {
               />
             </div>
             <div>
-              <label className="mb-2 block text-label-md" htmlFor="city">
+              <label className="mb-1.5 block text-label-md sm:mb-2" htmlFor="city">
                 Primary city
               </label>
               <input
@@ -587,16 +587,16 @@ export default function SetupPage() {
       ) : null}
 
       {step === 1 ? (
-        <div className="mx-auto max-w-4xl">
-          <h1 className="text-headline-lg text-on-background">
+        <div className="mx-auto w-full min-w-0 max-w-4xl">
+          <h1 className="font-display text-[24px] leading-tight font-bold tracking-tight text-on-background sm:text-headline-lg md:text-display-md">
             Choose your primary industry
           </h1>
-          <p className="mt-2 text-body-lg text-muted">
+          <p className="mt-1.5 max-w-2xl text-body-sm text-muted sm:mt-2 sm:text-body-lg">
             We&apos;ll pre-configure your POS, inventory units, and reports for
             your business type.
           </p>
 
-          <div className="mt-8 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4 lg:gap-4">
+          <div className="mt-5 grid grid-cols-2 gap-2.5 sm:mt-8 sm:grid-cols-3 sm:gap-3 md:grid-cols-3 lg:grid-cols-4 lg:gap-4">
             {INDUSTRIES.map((industry) => {
               const selected = data.industry === industry.id;
               return (
@@ -606,14 +606,14 @@ export default function SetupPage() {
                   onClick={() =>
                     setData((prev) => ({ ...prev, industry: industry.id }))
                   }
-                  className={`rounded-xl border p-4 text-left transition-state ${
+                  className={`min-w-0 rounded-xl border p-3 text-left transition-state sm:p-4 ${
                     selected
                       ? "border-primary bg-tertiary shadow-float"
                       : "border-border bg-surface-elevated hover:border-primary-90 hover:bg-primary-95"
                   }`}
                 >
                   <span
-                    className={`mb-3 flex size-10 items-center justify-center rounded-full ${
+                    className={`mb-2 flex size-8 items-center justify-center rounded-full sm:mb-3 sm:size-10 ${
                       selected
                         ? "bg-primary-dark text-on-primary-dark"
                         : "bg-tertiary text-primary-dark"
@@ -621,7 +621,7 @@ export default function SetupPage() {
                   >
                     {industry.icon}
                   </span>
-                  <span className="text-title-md text-on-surface-elevated">
+                  <span className="block text-[13px] leading-snug font-semibold text-on-surface-elevated sm:text-title-md">
                     {industry.label}
                   </span>
                 </button>
@@ -632,15 +632,15 @@ export default function SetupPage() {
       ) : null}
 
       {step === 2 ? (
-        <div className="mx-auto max-w-2xl">
-          <h1 className="text-headline-lg text-on-background">
+        <div className="mx-auto w-full min-w-0 max-w-2xl">
+          <h1 className="font-display text-[24px] leading-tight font-bold tracking-tight text-on-background sm:text-headline-lg md:text-display-md">
             Confirm your plan
           </h1>
-          <p className="mt-2 text-body-lg text-muted">
+          <p className="mt-1.5 text-body-sm text-muted sm:mt-2 sm:text-body-lg">
             Start with a 15-day Premium trial. Upgrade later in PKR—no card
             needed now.
           </p>
-          <div className="mt-8 space-y-3">
+          <div className="mt-5 space-y-2.5 sm:mt-8 sm:space-y-3">
             {(
               [
                 {
@@ -664,20 +664,22 @@ export default function SetupPage() {
                 key={plan.id}
                 type="button"
                 onClick={() => setData((prev) => ({ ...prev, plan: plan.id }))}
-                className={`flex w-full items-center justify-between rounded-xl border p-5 text-left transition-state ${
+                className={`flex w-full min-w-0 items-center justify-between gap-3 rounded-xl border p-3.5 text-left transition-state sm:p-5 ${
                   data.plan === plan.id
                     ? "border-primary bg-tertiary"
                     : "border-border bg-surface-elevated"
                 }`}
               >
-                <div>
-                  <p className="text-title-lg text-on-surface-elevated">
+                <div className="min-w-0">
+                  <p className="text-title-md text-on-surface-elevated sm:text-title-lg">
                     {plan.title}
                   </p>
-                  <p className="mt-1 text-body-md text-muted">{plan.detail}</p>
+                  <p className="mt-0.5 text-body-sm text-muted sm:mt-1 sm:text-body-md">
+                    {plan.detail}
+                  </p>
                 </div>
                 <span
-                  className={`size-5 rounded-full border-2 ${
+                  className={`size-5 shrink-0 rounded-full border-2 ${
                     data.plan === plan.id
                       ? "border-primary-dark bg-primary-dark"
                       : "border-border"
@@ -690,43 +692,43 @@ export default function SetupPage() {
       ) : null}
 
       {step === 3 ? (
-        <div className="mx-auto max-w-2xl">
-          <h1 className="text-headline-lg text-on-background">
+        <div className="mx-auto w-full min-w-0 max-w-2xl">
+          <h1 className="font-display text-[24px] leading-tight font-bold tracking-tight text-on-background sm:text-headline-lg md:text-display-md">
             Set your preferences
           </h1>
-          <p className="mt-2 text-body-lg text-muted">
+          <p className="mt-1.5 text-body-sm text-muted sm:mt-2 sm:text-body-lg">
             Currency stays PKR. Choose defaults for receipts and stock units.
           </p>
-          <div className="mt-8 grid gap-4 sm:grid-cols-2">
-            <div className="rounded-xl border border-border bg-surface-elevated p-5">
+          <div className="mt-5 grid gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4">
+            <div className="rounded-xl border border-border bg-surface-elevated p-4 sm:p-5">
               <p className="text-title-md text-on-surface-elevated">Currency</p>
               <p className="mt-2 font-display text-headline-sm tabular-pkr">
                 PKR (Rs)
               </p>
             </div>
-            <div className="rounded-xl border border-border bg-surface-elevated p-5">
+            <div className="rounded-xl border border-border bg-surface-elevated p-4 sm:p-5">
               <p className="text-title-md text-on-surface-elevated">
                 Receipt language
               </p>
-              <p className="mt-2 text-body-lg text-muted">English + Urdu</p>
+              <p className="mt-2 text-body-md text-muted sm:text-body-lg">English + Urdu</p>
             </div>
           </div>
         </div>
       ) : null}
 
       {step === 4 ? (
-        <div className="mx-auto max-w-2xl">
-          <h1 className="text-headline-lg text-on-background">
+        <div className="mx-auto w-full min-w-0 max-w-2xl">
+          <h1 className="font-display text-[24px] leading-tight font-bold tracking-tight text-on-background sm:text-headline-lg md:text-display-md">
             Add starter products
           </h1>
-          <p className="mt-2 text-body-lg text-muted">
+          <p className="mt-1.5 text-body-sm text-muted sm:mt-2 sm:text-body-lg">
             You can skip and import later from Excel or scan barcodes in POS.
           </p>
-          <div className="mt-8 rounded-xl border border-dashed border-border bg-surface p-8 text-center">
-            <p className="text-title-lg text-on-surface">
+          <div className="mt-5 rounded-xl border border-dashed border-border bg-surface p-5 text-center sm:mt-8 sm:p-8">
+            <p className="text-title-md text-on-surface sm:text-title-lg">
               Sample catalog ready for {industryLabel}
             </p>
-            <p className="mt-2 text-body-md text-muted">
+            <p className="mt-2 text-body-sm text-muted sm:text-body-md">
               We&apos;ll preload common SKUs so you can start billing on day one.
             </p>
           </div>
@@ -734,14 +736,14 @@ export default function SetupPage() {
       ) : null}
 
       {step === 5 ? (
-        <div className="mx-auto max-w-2xl">
-          <h1 className="text-headline-lg text-on-background">
+        <div className="mx-auto w-full min-w-0 max-w-2xl">
+          <h1 className="font-display text-[24px] leading-tight font-bold tracking-tight text-on-background sm:text-headline-lg md:text-display-md">
             Invite your team
           </h1>
-          <p className="mt-2 text-body-lg text-muted">
+          <p className="mt-1.5 text-body-sm text-muted sm:mt-2 sm:text-body-lg">
             Premium includes 7 users. Invite cashiers and managers now or later.
           </p>
-          <div className="mt-8 space-y-3">
+          <div className="mt-5 space-y-3 sm:mt-8">
             <input
               className="input-field"
               placeholder="cashier@almadinatraders.pk"

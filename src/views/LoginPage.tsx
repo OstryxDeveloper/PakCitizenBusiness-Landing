@@ -16,39 +16,40 @@ export default function LoginPage() {
   }
 
   return (
-    <div className="flex min-h-full flex-1">
+    <div className="flex min-h-full min-w-0 flex-1 flex-col lg:flex-row">
       {/* Form column */}
-      <section className="flex w-full flex-col bg-background lg:w-[48%]">
-        <div className="flex items-center justify-between gap-3 px-4 py-4 sm:px-10 sm:py-5">
-          <Link href="/" className="flex items-center gap-3">
-            <LogoMark />
-            <span className="flex flex-col leading-none">
-              <span className="font-display text-[15px] font-bold tracking-wide text-on-background uppercase">
+      <section className="flex min-w-0 w-full flex-1 flex-col bg-background lg:w-[48%] lg:flex-none">
+        <div className="flex items-center justify-between gap-3 px-4 py-4 sm:px-8 sm:py-5 md:px-10">
+          <Link href="/" className="flex min-w-0 items-center gap-2.5 sm:gap-3">
+            <LogoMark className="size-9 shrink-0 sm:size-10" />
+            <span className="flex min-w-0 flex-col leading-none">
+              <span className="font-display text-[14px] font-bold tracking-wide text-on-background uppercase sm:text-[15px]">
                 Pak Citizen
               </span>
-              <span className="mt-0.5 text-[11px] font-semibold tracking-[0.08em] text-primary-dark uppercase">
+              <span className="mt-0.5 text-[10px] font-semibold tracking-[0.08em] text-primary-dark uppercase sm:text-[11px]">
                 Business
               </span>
             </span>
           </Link>
           <Link
             href="/trial"
-            className="text-label-md text-primary-dark transition-state hover:opacity-80"
+            className="shrink-0 text-right text-label-md text-primary-dark transition-state hover:opacity-80"
           >
-            Start 15-day free trial
+            <span className="sm:hidden">Free trial</span>
+            <span className="hidden sm:inline">Start 15-day free trial</span>
           </Link>
         </div>
 
-        <div className="flex flex-1 flex-col justify-center px-4 py-8 sm:px-10 lg:px-14">
-          <div className="mx-auto w-full max-w-md">
-            <h1 className="font-display text-[32px] leading-tight font-bold tracking-tight text-on-background sm:text-[40px]">
+        <div className="flex flex-1 flex-col justify-center px-4 py-6 sm:px-8 sm:py-10 md:px-10 lg:px-14">
+          <div className="mx-auto w-full min-w-0 max-w-md">
+            <h1 className="font-display text-[24px] leading-tight font-bold tracking-tight text-on-background sm:text-[36px] lg:text-[40px]">
               Welcome back
             </h1>
-            <p className="mt-2 text-body-lg text-muted">
+            <p className="mt-1.5 text-body-sm text-muted sm:mt-2 sm:text-body-lg">
               Sign in to manage your POS, inventory, and PKR ledger.
             </p>
 
-            <form className="mt-8 space-y-5" onSubmit={handleSubmit}>
+            <form className="mt-5 space-y-4 sm:mt-8 sm:space-y-5" onSubmit={handleSubmit}>
               <div>
                 <label
                   htmlFor="login-email"
@@ -57,7 +58,7 @@ export default function LoginPage() {
                   Email or mobile number
                 </label>
                 <div className="relative">
-                  <span className="pointer-events-none absolute top-[calc(50%+4px)] left-3.5 -translate-y-1/2 text-muted">
+                  <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted">
                     <Icon name="mail" size={20} opticalSize={20} />
                   </span>
                   <input
@@ -73,7 +74,7 @@ export default function LoginPage() {
               </div>
 
               <div>
-                <div className="mb-2 flex items-center justify-between gap-3">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
                   <label
                     htmlFor="login-password"
                     className="text-label-md text-on-background"
@@ -88,7 +89,7 @@ export default function LoginPage() {
                   </Link>
                 </div>
                 <div className="relative">
-                  <span className="pointer-events-none absolute top-[calc(50%+4px)] left-3.5 -translate-y-1/2 text-muted">
+                  <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-muted">
                     <Icon name="lock" size={20} opticalSize={20} />
                   </span>
                   <input
@@ -102,7 +103,7 @@ export default function LoginPage() {
                   />
                   <button
                     type="button"
-                    className="absolute top-[calc(50%+3px)] right-3 -translate-y-1/2 text-muted transition-state hover:text-on-background"
+                    className="absolute top-1/2 right-3 -translate-y-1/2 text-muted transition-state hover:text-on-background"
                     aria-label={showPassword ? "Hide password" : "Show password"}
                     onClick={() => setShowPassword((value) => !value)}
                   >
@@ -115,13 +116,13 @@ export default function LoginPage() {
                 </div>
               </div>
 
-              <label className="flex cursor-pointer items-center gap-3">
+              <label className="flex cursor-pointer items-start gap-3 sm:items-center">
                 <button
                   type="button"
                   role="checkbox"
                   aria-checked={keepSignedIn}
                   onClick={() => setKeepSignedIn((value) => !value)}
-                  className={`flex size-5 shrink-0 items-center justify-center rounded-full transition-state ${
+                  className={`mt-0.5 flex size-5 shrink-0 items-center justify-center rounded-full transition-state sm:mt-0 ${
                     keepSignedIn
                       ? "bg-primary text-white"
                       : "border border-border bg-surface-elevated"
@@ -131,7 +132,7 @@ export default function LoginPage() {
                     <Icon name="check" size={16} opticalSize={20} weight={700} />
                   ) : null}
                 </button>
-                <span className="text-body-md text-on-background">
+                <span className="min-w-0 text-body-md text-on-background">
                   Keep this terminal signed in for 14 days
                 </span>
                 <input
@@ -143,13 +144,13 @@ export default function LoginPage() {
                 />
               </label>
 
-              <button type="submit" className="btn-primary h-12 w-full gap-2">
+              <button type="submit" className="btn-primary h-11 w-full gap-2 sm:h-12">
                 Sign in to workspace
                 <Icon name="arrow_forward" className="text-[18px]" />
               </button>
             </form>
 
-            <p className="mt-6 text-center text-body-md text-muted">
+            <p className="mt-5 text-center text-body-sm text-muted sm:mt-6 sm:text-body-md">
               New to PAK CITIZEN BUSINESS?{" "}
               <Link
                 href="/trial"
@@ -161,14 +162,14 @@ export default function LoginPage() {
           </div>
         </div>
 
-        <div className="flex flex-col gap-2 px-6 py-5 text-body-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-10">
+        <div className="mt-auto flex flex-col gap-1 px-4 py-4 text-center text-body-sm text-muted sm:flex-row sm:items-center sm:justify-between sm:px-8 sm:text-left md:px-10">
           <p>© PAK CITIZEN BUSINESS</p>
           <p>PKR Billing · Isolated Tenant Security</p>
         </div>
       </section>
 
-      {/* Marketing panel */}
-      <aside className="hidden flex-1 flex-col justify-center bg-surface px-10 py-12 lg:flex xl:px-16">
+      {/* Marketing panel — tablet+ */}
+      <aside className="hidden min-w-0 flex-1 flex-col justify-center bg-surface px-6 py-10 md:flex lg:px-12 xl:px-16">
         <div className="mx-auto w-full max-w-lg">
           <div className="overflow-hidden rounded-xl shadow-float">
             <Image
@@ -181,12 +182,12 @@ export default function LoginPage() {
             />
           </div>
 
-          <div className="mt-6 rounded-xl border border-primary-dark/40 bg-tertiary p-5 shadow-float sm:p-6">
+          <div className="mt-5 rounded-xl border border-primary-dark/40 bg-tertiary p-4 shadow-float sm:mt-6 sm:p-6">
             <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1 text-label-md text-on-tertiary shadow-sm">
               <span className="size-2 rounded-full bg-primary" aria-hidden />
               One Platform. Every Business.
             </span>
-            <h2 className="mt-4 text-headline-md text-on-tertiary">
+            <h2 className="mt-3 text-headline-sm text-on-tertiary sm:mt-4 sm:text-headline-md">
               POS, Inventory &amp; Fleet Operations in PKR
             </h2>
             <p className="mt-2 text-body-md text-muted">
