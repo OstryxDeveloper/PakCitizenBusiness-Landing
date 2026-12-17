@@ -30,7 +30,7 @@ export default function IndustriesStrip() {
   return (
     <section
       id="industries"
-      className="border-y border-border bg-background"
+      className="border-y border-border bg-surface/70"
       aria-label="Industries"
     >
       {/* < 1020px: label on top + duplicated chips auto-scroll */}
@@ -63,7 +63,7 @@ export default function IndustriesStrip() {
         <p className="text-body-md text-muted">
           Built for every Pakistani industry:
         </p>
-        <ul className="mt-3 flex flex-wrap items-center gap-2.5 sm:gap-3">
+        <ul className="mt-3 flex flex-wrap items-center justify-end gap-2.5 sm:gap-3">
           {INDUSTRIES.map((industry) => (
             <li key={industry.label}>
               <IndustryChip label={industry.label} icon={industry.icon} />
@@ -77,7 +77,7 @@ export default function IndustriesStrip() {
         <p className="shrink-0 text-body-md text-muted">
           Built for every Pakistani industry:
         </p>
-        <ul className="flex flex-wrap items-center gap-3">
+        <ul className="ml-auto flex flex-wrap items-center justify-end gap-3">
           {INDUSTRIES.map((industry) => (
             <li key={industry.label}>
               <IndustryChip label={industry.label} icon={industry.icon} />

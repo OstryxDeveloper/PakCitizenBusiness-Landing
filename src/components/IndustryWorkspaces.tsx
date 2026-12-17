@@ -844,13 +844,13 @@ export default function IndustryWorkspaces() {
   }
 
   return (
-    <section className="bg-background">
+    <section className="border-y-[3px] border-border bg-surface/60">
       <div className="mx-auto w-full max-w-content px-page py-14 sm:py-16 lg:py-20">
         <h2 className="text-headline-lg text-on-background sm:text-display-md">
           Built for your industry.
         </h2>
 
-        {/* < 1020px: one card per row, detail panel under selected card */}
+        {/* < 1020px: tap card to expand detail underneath */}
         <div
           className="mt-8 flex flex-col gap-3 min-[1020px]:hidden"
           role="tablist"
@@ -891,16 +891,21 @@ export default function IndustryWorkspaces() {
           })}
         </div>
 
-        {/* ≥ 1020px: two-column layout with sticky detail panel */}
+        {/* ≥ 1020px: cards left, detail panel right — updates on hover */}
         <div className="mt-10 hidden items-start gap-8 min-[1020px]:grid min-[1020px]:grid-cols-[1.35fr_1fr]">
           <div className="grid gap-3 sm:grid-cols-2" role="tablist" aria-label="Industries">
             {INDUSTRIES.map((industry) => (
-              <IndustryTab
+              <div
                 key={industry.id}
-                industry={industry}
-                selected={industry.id === activeId}
-                onSelect={() => setActiveId(industry.id)}
-              />
+                onMouseEnter={() => setActiveId(industry.id)}
+                onFocusCapture={() => setActiveId(industry.id)}
+              >
+                <IndustryTab
+                  industry={industry}
+                  selected={industry.id === activeId}
+                  onSelect={() => setActiveId(industry.id)}
+                />
+              </div>
             ))}
           </div>
 

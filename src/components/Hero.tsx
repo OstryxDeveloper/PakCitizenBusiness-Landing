@@ -183,66 +183,67 @@ function HeroCollage() {
         </div>
       </article>
 
-      {/* Payment Mix */}
-      <article className="absolute bottom-8 left-0 z-20 w-[250px] rounded-2xl border border-border bg-surface p-5 shadow-float sm:bottom-10 sm:left-2 sm:w-[270px]">
-        <div className="flex items-center justify-between gap-2">
-          <p className="text-title-md text-on-surface">Payment Mix</p>
-          <p className="text-body-sm text-muted">Today</p>
-        </div>
-        <div className="mt-4 flex items-center gap-4">
-          <PaymentDonut />
-          <ul className="space-y-2.5 text-body-sm">
-            <li className="flex items-center gap-2 text-on-surface">
-              <span className="size-2.5 rounded-full bg-primary" />
-              Raast / Card
-            </li>
-            <li className="flex items-center gap-2 text-on-surface">
-              <span className="size-2.5 rounded-full bg-secondary" />
-              Cash Counter
-            </li>
-          </ul>
-        </div>
-      </article>
-
-      {/* Inventory Alert */}
-      <article className="absolute right-0 bottom-0 z-10 w-[340px] rounded-2xl border border-border bg-background p-4 shadow-float sm:right-1 sm:w-[360px] sm:p-5">
-        <div className="flex items-start justify-between gap-3">
-          <div className="flex min-w-0 items-start gap-2.5">
-            <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-on-secondary">
-              <Icon name="inventory_2" className="text-[18px]" />
-            </span>
-            <div className="min-w-0">
-              <p className="text-title-md text-on-background">Inventory Alert</p>
-              <p className="text-body-sm text-muted">
-                Gulberg Warehouse · SKU #119
-              </p>
-            </div>
+      {/* Payment Mix + Inventory Alert */}
+      <div className="absolute right-0 bottom-12 left-0 z-20 flex items-start gap-3 sm:bottom-16 sm:gap-4">
+        <article className="w-[250px] shrink-0 self-start rounded-2xl border border-border bg-surface p-5 shadow-float sm:w-[270px]">
+          <div className="flex items-center justify-between gap-2">
+            <p className="text-title-md text-on-surface">Payment Mix</p>
+            <p className="text-body-sm text-muted">Today</p>
           </div>
-          <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-warning-container px-2.5 py-1 text-label-sm text-on-warning-container">
-            <Icon name="warning" className="text-[14px]" />
-            Low stock
-          </span>
-        </div>
+          <div className="mt-4 flex items-center gap-4">
+            <PaymentDonut />
+            <ul className="space-y-2.5 text-body-sm">
+              <li className="flex items-center gap-2 text-on-surface">
+                <span className="size-2.5 rounded-full bg-primary" />
+                Raast / Card
+              </li>
+              <li className="flex items-center gap-2 text-on-surface">
+                <span className="size-2.5 rounded-full bg-secondary" />
+                Cash Counter
+              </li>
+            </ul>
+          </div>
+        </article>
 
-        <div className="mt-4">
-          <p className="text-title-lg text-on-background">Tapal Danedar 900g</p>
-          <p className="mt-0.5 text-body-sm text-muted">
-            Only 4 cartons remaining · Reorder
-          </p>
-        </div>
+        <article className="min-w-0 flex-1 rounded-2xl border border-primary/15 bg-tertiary p-4 shadow-float sm:p-5">
+          <div className="flex items-start justify-between gap-3">
+            <div className="flex min-w-0 items-start gap-2.5">
+              <span className="flex size-9 shrink-0 items-center justify-center rounded-full bg-secondary text-on-secondary">
+                <Icon name="inventory_2" className="text-[18px]" />
+              </span>
+              <div className="min-w-0">
+                <p className="text-title-md text-on-tertiary">Inventory Alert</p>
+                <p className="text-body-sm text-muted">
+                  Gulberg Warehouse · SKU #119
+                </p>
+              </div>
+            </div>
+            <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-warning-container px-2.5 py-1 text-label-sm text-on-warning-container">
+              <Icon name="warning" className="text-[14px]" />
+              Low stock
+            </span>
+          </div>
 
-        <div className="mt-4 flex items-center justify-between gap-3">
-          <p className="font-display text-headline-sm tabular-pkr text-on-background">
-            Rs 38,400
-          </p>
-          <button
-            type="button"
-            className="inline-flex h-9 items-center justify-center rounded-xl bg-primary-dark px-4 text-label-lg text-on-primary-dark transition-state hover:opacity-90"
-          >
-            Reorder
-          </button>
-        </div>
-      </article>
+          <div className="mt-4">
+            <p className="text-title-lg text-on-tertiary">Tapal Danedar 900g</p>
+            <p className="mt-0.5 text-body-sm text-muted">
+              Only 4 cartons remaining · Reorder
+            </p>
+          </div>
+
+          <div className="mt-4 flex items-center justify-between gap-3">
+            <p className="font-display text-headline-sm tabular-pkr text-on-tertiary">
+              Rs 38,400
+            </p>
+            <button
+              type="button"
+              className="inline-flex h-9 items-center justify-center rounded-xl bg-primary-dark px-4 text-label-lg text-on-primary-dark transition-state hover:opacity-90"
+            >
+              Reorder
+            </button>
+          </div>
+        </article>
+      </div>
     </div>
   );
 }
@@ -325,19 +326,19 @@ function HeroCollageMobile() {
             </div>
           </article>
 
-          <article className="rounded-2xl border border-border bg-background p-4 shadow-float">
+          <article className="rounded-2xl border border-primary/15 bg-tertiary p-4 shadow-float">
             <div className="flex items-start justify-between gap-2">
               <div className="flex items-center gap-2">
                 <span className="flex size-8 items-center justify-center rounded-full bg-secondary text-on-secondary">
                   <Icon name="inventory_2" className="text-[16px]" />
                 </span>
-                <p className="text-title-md text-on-background">Low stock</p>
+                <p className="text-title-md text-on-tertiary">Low stock</p>
               </div>
               <span className="rounded-full bg-warning-container px-2 py-0.5 text-label-sm text-on-warning-container">
                 Alert
               </span>
             </div>
-            <p className="mt-3 text-title-md text-on-background">
+            <p className="mt-3 text-title-md text-on-tertiary">
               Tapal Danedar 900g
             </p>
             <p className="mt-0.5 text-body-sm text-muted">4 cartons left</p>

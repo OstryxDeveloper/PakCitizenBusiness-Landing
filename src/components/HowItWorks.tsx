@@ -109,7 +109,7 @@ const STEPS = [
 
 export default function HowItWorks() {
   return (
-    <section id="how-it-works" className="bg-background">
+    <section id="how-it-works" className="border-y border-border bg-surface/60">
       <div className="mx-auto w-full max-w-content px-page py-14 sm:py-16 lg:py-20">
         <div className="max-w-2xl">
           <h2 className="text-headline-lg text-on-background sm:text-display-md">

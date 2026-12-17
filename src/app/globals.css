@@ -31,7 +31,13 @@
   --on-tertiary: #14130f;
 
   /* Surfaces */
-  --background: #fff8f2;
+  --background: #fff8f1;
+  --background-gradient: linear-gradient(
+    110deg,
+    #fff8f1 0%,
+    #fef4ec 50%,
+    #fdefe6 100%
+  );
   --on-background: #14130f;
   --surface: #f3ece4;
   --on-surface: #14130f;
@@ -263,6 +269,15 @@
   transition-timing-function: var(--ease-state);
 }
 
+/* Solid --background stays for opacity variants (e.g. bg-background/95) */
+@layer utilities {
+  .bg-background {
+    background-image: var(--background-gradient);
+    background-attachment: fixed;
+    background-color: var(--background);
+  }
+}
+
 @utility transition-surface {
   transition-property: opacity, transform;
   transition-duration: var(--duration-enter);
@@ -280,7 +295,8 @@
 
   body {
     min-height: 100%;
-    background-color: var(--background);
+    background: var(--background-gradient);
+    background-attachment: fixed;
     color: var(--on-background);
     font-family: var(--font-sans);
   }
